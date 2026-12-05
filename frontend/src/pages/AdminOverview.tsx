@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getAdminOverview, AdminOverview } from '../api'
+import { getAdminOverview, type AdminOverview } from '../api'
 import { formatVND } from '../utils/money'
 import { TrendingUp, ShoppingBag, AlertTriangle } from 'lucide-react'
 import { GradeBadge } from '../components/GradeBadge'

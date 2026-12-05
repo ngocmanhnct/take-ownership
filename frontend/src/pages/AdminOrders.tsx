@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getOrders, updateOrderStatus, Order } from '../api'
+import { getOrders, updateOrderStatus, type Order } from '../api'
 import { formatVND } from '../utils/money'
 import { toast } from 'sonner'
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Product } from '../api'
+import type { Product } from '../api'
 import { GradeBadge } from './GradeBadge'
 import { BatteryBar } from './BatteryBar'
 import { formatVND } from '../utils/money'

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getProducts, createProduct, updateProduct, deleteProduct, Product } from '../api'
+import { getProducts, createProduct, updateProduct, deleteProduct, type Product } from '../api'
 import { GradeBadge } from '../components/GradeBadge'
 import { BatteryBar } from '../components/BatteryBar'
 import { formatVND } from '../utils/money'

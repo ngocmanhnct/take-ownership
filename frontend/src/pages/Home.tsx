@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { getProducts, Product } from '../api'
+import { getProducts, type Product } from '../api'
 import { ProductCard } from '../components/ProductCard'
 import { SlidersHorizontal } from 'lucide-react'
 

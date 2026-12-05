@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { lookupOrders, Order } from '../api'
+import { lookupOrders, type Order } from '../api'
 import { formatVND } from '../utils/money'
 import { Search } from 'lucide-react'
 

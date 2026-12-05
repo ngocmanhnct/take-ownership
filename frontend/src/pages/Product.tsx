@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { getProduct, Product } from '../api'
+import { getProduct, type Product } from '../api'
 import { GradeBadge } from '../components/GradeBadge'
 import { BatteryBar } from '../components/BatteryBar'
 import { formatVND } from '../utils/money'

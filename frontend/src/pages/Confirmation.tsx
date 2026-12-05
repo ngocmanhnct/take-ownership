@@ -1,7 +1,7 @@
 import { useParams, useLocation, Link } from 'react-router-dom'
 import { formatVND } from '../utils/money'
 import { CheckCircle } from 'lucide-react'
-import { Order } from '../api'
+import type { Order } from '../api'
 
 export default function Confirmation() {
   const { id } = useParams<{ id: string }>()
