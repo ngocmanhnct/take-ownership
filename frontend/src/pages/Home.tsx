@@ -12,6 +12,11 @@ const CATEGORIES = [
   { slug: 'phu-kien', label: 'Phụ kiện' },
 ]
 const GRADES = ['', 'A', 'B', 'C', 'Parts'] as const
+const BATTERY_FILTERS = [
+  { value: '', label: 'Tất cả' },
+  { value: '80', label: 'Từ 80%' },
+  { value: '90', label: 'Từ 90%' },
+]
 const SORTS = [
   { value: '', label: 'Mặc định' },
   { value: 'price_asc', label: 'Giá tăng dần' },
@@ -29,6 +34,7 @@ export default function Home() {
   const category = params.get('category') || ''
   const grade = params.get('grade') || ''
   const sort = params.get('sort') || ''
+  const minBattery = params.get('minBattery') || ''
 
   useEffect(() => {
     setLoading(true)
@@ -37,6 +43,11 @@ export default function Home() {
       .catch(() => {/* API errors shown via network; don't throw uncaught */})
       .finally(() => setLoading(false))
   }, [search, category, grade, sort])
+
+  const minBatteryNum = minBattery ? parseInt(minBattery, 10) : 0
+  const displayed = minBatteryNum > 0
+    ? products.filter((p) => p.battery !== null && p.battery >= minBatteryNum)
+    : products
 
   function set(key: string, val: string) {
     const next = new URLSearchParams(params)
@@ -83,6 +94,23 @@ export default function Home() {
           ))}
         </div>
 
+        <div className="flex gap-1 flex-wrap items-center">
+          <span className="text-xs font-sans text-midnight/40 pr-1">Pin</span>
+          {BATTERY_FILTERS.map((b) => (
+            <button
+              key={b.value}
+              onClick={() => set('minBattery', b.value)}
+              className={`px-3 py-1.5 rounded-xl text-sm font-sans transition-colors ${
+                minBattery === b.value
+                  ? 'bg-midnight text-white'
+                  : 'bg-white text-midnight/70 hover:bg-sea-mist'
+              }`}
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
+
         <select
           value={sort}
           onChange={(e) => set('sort', e.target.value)}
@@ -99,7 +127,7 @@ export default function Home() {
       {/* Grid */}
       {loading ? (
         <div className="text-center py-16 text-midnight/40 font-sans">Đang tải...</div>
-      ) : products.length === 0 ? (
+      ) : displayed.length === 0 ? (
         <div className="text-center py-16">
           <p className="text-midnight/50 font-sans mb-4">Không tìm thấy sản phẩm nào</p>
           <button
@@ -111,7 +139,7 @@ export default function Home() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {products.map((p) => (
+          {displayed.map((p) => (
             <ProductCard key={p.id} p={p} />
           ))}
         </div>
