@@ -28,10 +28,9 @@ Cần Node.js 22.12 trở lên, uv và Google Chrome (cho test e2e).
 - Trang tổng quan: /admin/overview (doanh thu, số đơn, máy sắp hết hàng).
 
 ## Tính năng tự đề xuất
-Chưa làm.
+Lọc theo pin tối thiểu ở trang chủ (Tất cả, Từ 80%, Từ 90%); khi lọc thì ẩn phụ kiện vì không có pin. Cách thử: bấm "Từ 90%" ở hàng nút Pin trên trang chủ.
 
 ## Chưa xong
-- Chưa có tính năng tự đề xuất.
 - `npx tsc -b` còn lỗi kiểu TypeScript (một phần do kiểu của react-router 7 chưa khớp @types/react 18). Bốn lệnh npm install, npm run dev, npm run seed, npm test không bị ảnh hưởng.
 
 ## Tài liệu AgentWorks
