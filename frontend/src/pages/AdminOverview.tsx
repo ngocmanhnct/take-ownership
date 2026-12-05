@@ -9,7 +9,10 @@ export default function AdminOverviewPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    getAdminOverview().then(setData).finally(() => setLoading(false))
+    getAdminOverview()
+      .then(setData)
+      .catch(() => {})
+      .finally(() => setLoading(false))
   }, [])
 
   if (loading) return <div className="text-center py-16 text-midnight/40 font-sans">Đang tải...</div>

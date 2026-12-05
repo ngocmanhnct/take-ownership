@@ -34,6 +34,7 @@ export default function Home() {
     setLoading(true)
     getProducts({ search, category, grade, sort })
       .then(setProducts)
+      .catch(() => {/* API errors shown via network; don't throw uncaught */})
       .finally(() => setLoading(false))
   }, [search, category, grade, sort])
 

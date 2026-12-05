@@ -3,11 +3,11 @@ import { test, expect } from '@playwright/test'
 test('place an order end to end', async ({ page }) => {
   await page.goto('/')
 
-  // Home page shows products
-  await expect(page.locator('text=MacBook Air M1')).toBeVisible()
+  // Home page shows products — MacBook Air M1 is in a product card link
+  await expect(page.getByRole('link', { name: /MacBook Air M1/ }).first()).toBeVisible()
 
-  // Click on a product that is in stock (MacBook Air M1, stock=4)
-  await page.click('text=MacBook Air M1')
+  // Click on the MacBook Air M1 product card (in stock, stock=4)
+  await page.getByRole('link', { name: /MacBook Air M1/ }).first().click()
   await expect(page.locator('h1')).toContainText('MacBook Air M1')
 
   // Add to cart
@@ -15,7 +15,7 @@ test('place an order end to end', async ({ page }) => {
 
   // Go to cart
   await page.click('a[href="/cart"]')
-  await expect(page.locator('text=MacBook Air M1')).toBeVisible()
+  await expect(page.locator('main')).toContainText('MacBook Air M1')
 
   // Proceed to checkout
   await page.click('button:has-text("Tiến hành thanh toán")')

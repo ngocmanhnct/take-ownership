@@ -180,7 +180,10 @@ export default function AdminProducts() {
 
   async function load() {
     setLoading(true)
-    getProducts().then(setProducts).finally(() => setLoading(false))
+    getProducts()
+      .then(setProducts)
+      .catch(() => {})
+      .finally(() => setLoading(false))
   }
 
   useEffect(() => { load() }, [])

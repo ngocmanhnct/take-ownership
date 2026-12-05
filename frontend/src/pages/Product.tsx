@@ -23,7 +23,7 @@ export default function ProductPage() {
       .then((p) => { setProduct(p); setQty(1) })
       .catch(() => navigate('/'))
       .finally(() => setLoading(false))
-  }, [id])
+  }, [id, navigate])
 
   if (loading) return <div className="text-center py-16 text-midnight/40 font-sans">Đang tải...</div>
   if (!product) return null

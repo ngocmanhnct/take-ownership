@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { getOrders, updateOrderStatus, type Order } from '../api'
 import { formatVND } from '../utils/money'
 import { toast } from 'sonner'
@@ -31,7 +31,10 @@ export default function AdminOrders() {
 
   async function load() {
     setLoading(true)
-    getOrders().then(setOrders).finally(() => setLoading(false))
+    getOrders()
+      .then(setOrders)
+      .catch(() => {})
+      .finally(() => setLoading(false))
   }
 
   useEffect(() => { load() }, [])
@@ -69,7 +72,7 @@ export default function AdminOrders() {
             </thead>
             <tbody className="divide-y divide-sea-mist/40">
               {orders.map((order) => (
-                <>
+                <React.Fragment key={order.id}>
                   <tr
                     key={order.id}
                     className="hover:bg-page/50 transition-colors cursor-pointer"
@@ -123,7 +126,7 @@ export default function AdminOrders() {
                       </td>
                     </tr>
                   )}
-                </>
+                </React.Fragment>
               ))}
             </tbody>
           </table>

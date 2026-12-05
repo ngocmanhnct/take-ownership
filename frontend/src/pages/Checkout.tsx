@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { useRef } from 'react'
 import { useCart } from '../CartContext'
 import { placeOrder } from '../api'
 import { formatVND, calcShipping } from '../utils/money'
@@ -44,6 +45,7 @@ export default function Checkout() {
   const { items, total, clear } = useCart()
   const navigate = useNavigate()
   const shipping = calcShipping(total)
+  const submittedRef = useRef(false)
 
   const {
     register,
@@ -51,7 +53,7 @@ export default function Checkout() {
     formState: { errors, isSubmitting },
   } = useForm<FormData>({ resolver: zodResolver(schema) })
 
-  if (items.length === 0) {
+  if (items.length === 0 && !submittedRef.current) {
     navigate('/')
     return null
   }
@@ -62,6 +64,7 @@ export default function Checkout() {
         ...data,
         lines: items.map((i) => ({ product_id: i.product_id, quantity: i.quantity })),
       })
+      submittedRef.current = true
       clear()
       navigate(`/confirmation/${order.id}`, { state: { order } })
     } catch (err: unknown) {
